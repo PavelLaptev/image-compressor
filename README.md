@@ -53,3 +53,9 @@ Any question please leave in the Issues or send me directly at [pawellaptew@gmai
 - `WEBP` files no longer contain an ICC color profile, which could cause wrong colors on some older TVs
 - Zip files are now named `image-compressor-<date>.zip`
 - Updated all dependencies
+
+#### 1.5.1
+
+- If an image can't be exported, the rest are still saved and the plugin tells you how many failed
+- Changing only the iterations setting now affects the export
+- The scale suffix checkbox now shows its saved setting when the plugin reopens
