@@ -19,7 +19,7 @@ const Checkbox: React.FC<Props> = (props) => {
   };
 
   return (
-    <div className={`${styles.wrap} ${props.className}`}>
+    <div className={`${styles.wrap} ${props.className || ""}`}>
       <input
         id={props.label}
         className={styles.checkbox}
@@ -32,11 +32,6 @@ const Checkbox: React.FC<Props> = (props) => {
       </label>
     </div>
   );
-};
-
-Checkbox.defaultProps = {
-  className: "",
-  label: "Change me",
 };
 
 export default Checkbox;

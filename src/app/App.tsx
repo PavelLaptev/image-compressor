@@ -3,7 +3,7 @@ import styles from "./app.module.scss";
 
 import imageCompression from "browser-image-compression";
 
-import { zipAndSave } from "./utils";
+import { encodeWebp, zipAndSave } from "./utils";
 
 import Input from "./components/Input";
 import ResizeKnob from "./components/ResizeKnob";
@@ -18,13 +18,22 @@ const resizeFile = async (
   quality: number,
   iterations: number
 ) => {
-  return await imageCompression(file, {
-    fileType: type,
-    maxSizeMB: parseFloat(maxFileSize),
-    alwaysKeepResolution: true,
-    initialQuality: quality * 0.01,
-    maxIteration: iterations,
-  })
+  const compression =
+    type === "image/webp"
+      ? encodeWebp(file, {
+          quality: quality,
+          maxSizeMB: parseFloat(maxFileSize),
+          maxIterations: iterations,
+        })
+      : imageCompression(file, {
+          fileType: type,
+          maxSizeMB: parseFloat(maxFileSize),
+          alwaysKeepResolution: true,
+          initialQuality: quality * 0.01,
+          maxIteration: iterations,
+        });
+
+  return await compression
     .then((compressedFile) => {
       return compressedFile as File;
     })

@@ -55,12 +55,10 @@ const download = (
 
   if (files.length > 1) {
     zip.generateAsync({ type: "blob" }).then((content) => {
-      saveAs(content, `tinify-${generateDateAndTime()}.zip`, { binary: true });
+      saveAs(content, `image-compressor-${generateDateAndTime()}.zip`);
     });
   } else {
-    saveAs(files[0], `${generateFileName(0)}`, {
-      binary: true,
-    });
+    saveAs(files[0], `${generateFileName(0)}`);
   }
 };
 
