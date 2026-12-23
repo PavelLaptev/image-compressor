@@ -7,6 +7,13 @@
   resolved "https://registry.yarnpkg.com/@figma/plugin-typings/-/plugin-typings-1.143.0.tgz#fbd785eba3df9b05fe3b0c5e5b133c18ec0bfbac"
   integrity sha512-7oP0XwTiuAuQPRNmuPX4PeRP5fjLMnRZ6Ed7Ybr61JoW9Os04Eml/XqYE3kyvohcFQfYXsRK5sqCLaKzc8qnZg==
 
+"@jsquash/avif@^2.1.1":
+  version "2.1.1"
+  resolved "https://registry.yarnpkg.com/@jsquash/avif/-/avif-2.1.1.tgz#600c77158363220e2f0dc4f6f72ece7e604231bf"
+  integrity sha512-LMRxd0fMgfCLtobDh0/sFYJMMiRJTNYSEEWvRDKXlAeZ08t3gI5V+1thIT0XjXJ+SVG7Zug9B0XPyx0Ti5VRNA==
+  dependencies:
+    wasm-feature-detect "^1.2.11"
+
 "@jsquash/webp@^1.5.0":
   version "1.5.0"
   resolved "https://registry.yarnpkg.com/@jsquash/webp/-/webp-1.5.0.tgz#1e8ce357cde2decf4f880a8c436f8f1529cd3f48"
