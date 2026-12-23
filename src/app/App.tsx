@@ -3,7 +3,7 @@ import styles from "./app.module.scss";
 
 import imageCompression from "browser-image-compression";
 
-import { encodeWebp, zipAndSave } from "./utils";
+import { encodeImage, zipAndSave } from "./utils";
 
 import Input from "./components/Input";
 import ResizeKnob from "./components/ResizeKnob";
@@ -13,14 +13,14 @@ import Checkbox from "./components/Checkbox";
 
 const resizeFile = async (
   file: File,
-  type: "image/jpeg" | "image/png" | "image/webp",
+  type: "image/jpeg" | "image/png" | "image/webp" | "image/avif",
   maxFileSize: string,
   quality: number,
   iterations: number
 ) => {
   const compression =
-    type === "image/webp"
-      ? encodeWebp(file, {
+    type === "image/webp" || type === "image/avif"
+      ? encodeImage(file, type, {
           quality: quality,
           maxSizeMB: parseFloat(maxFileSize),
           maxIterations: iterations,
@@ -116,6 +116,8 @@ const selectFormat = (format: PluginFormatTypes) => {
   switch (format) {
     case "WEBP":
       return "image/webp";
+    case "AVIF":
+      return "image/avif";
     case "PNG":
       return "image/png";
     case "JPEG":
@@ -128,7 +130,7 @@ const selectFormat = (format: PluginFormatTypes) => {
 // Application
 const App = ({}) => {
   const scaleOptions = [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10];
-  const formatTypes = ["WEBP", "PNG", "JPG", "JPEG"] as PluginFormatTypes[];
+  const formatTypes = ["WEBP", "AVIF", "PNG", "JPG", "JPEG"] as PluginFormatTypes[];
 
   const [showAdvanced, setShowAdvanced] = React.useState(false);
 

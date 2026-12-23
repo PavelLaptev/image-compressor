@@ -3,9 +3,9 @@ declare module "*.scss" {
   export default content;
 }
 
-declare module "*.wasm?url" {
-  const dataUrl: string;
-  export default dataUrl;
+declare module "*.wasm?gzip" {
+  const gzippedBase64: string;
+  export default gzippedBase64;
 }
 
 declare module "*.png";
@@ -15,4 +15,4 @@ declare module "*.jpeg";
 declare module "*.webp";
 declare module "*.svg";
 
-type PluginFormatTypes = "WEBP" | "PNG" | "JPEG" | "JPG";
+type PluginFormatTypes = "WEBP" | "AVIF" | "PNG" | "JPEG" | "JPG";

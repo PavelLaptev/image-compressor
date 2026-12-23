@@ -1,6 +1,6 @@
 {
   "name": "figma-webp-plugin",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "license": "ISC",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -9,6 +9,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@jsquash/avif": "^2.1.1",
     "@jsquash/webp": "^1.5.0",
     "browser-image-compression": "^2.0.2",
     "file-saver": "^2.0.5",
