@@ -3,35 +3,30 @@
   "version": "1.4.0",
   "license": "ISC",
   "scripts": {
-    "build": "webpack --mode=production",
-    "build:watch": "webpack --mode=development --watch"
+    "build": "node scripts/build.mjs",
+    "build:watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc -p . && tsc -p src/plugin",
+    "format": "prettier --write ."
   },
   "dependencies": {
+    "@jsquash/webp": "^1.5.0",
     "browser-image-compression": "^2.0.2",
     "file-saver": "^2.0.5",
-    "jszip": "^3.10.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "jszip": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@figma/plugin-typings": "^1.117.0",
-    "@types/react": "^18.0.17",
-    "@types/react-dom": "^18.0.6",
-    "css-loader": "^6.7.1",
-    "html-inline-css-webpack-plugin": "^1.11.1",
-    "html-webpack-plugin": "^5.5.0",
-    "mini-css-extract-plugin": "^2.7.2",
-    "prettier": "^2.7.1",
-    "react-dev-utils": "^12.0.1",
-    "sass": "^1.57.1",
-    "sass-loader": "^13.2.0",
-    "style-loader": "^3.3.1",
-    "ts-loader": "^9.3.1",
-    "typescript": "^4.7.4",
-    "url-loader": "^4.1.1",
-    "webp-loader": "^0.6.0",
-    "webpack": "^5.74.0",
-    "webpack-cli": "^4.10.0"
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/file-saver": "^2.0.7",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

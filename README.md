@@ -2,7 +2,7 @@
 
 ![Plugin preview](preview.webp)
 
-Tinify your images.
+Compress your images.
 
 You can choose the iterations level, quality, maximum file size and the format `WEBP`, `JPEG`, `JPG` or `PNG`.
 
@@ -22,9 +22,10 @@ If you like what I do, you can support me by donating.
 
 ### Links and refs
 
-- [Github page](https://github.com/PavelLaptev/tinify-Image-compressor-figma)
+- [Github page](https://github.com/PavelLaptev/image-compressor)
 - [Figma plugin](https://www.figma.com/community/plugin/1127372261563355491)
 - [Browser Image Compression](https://github.com/Donaldcwl/browser-image-compression#readme)
+- [jSquash](https://github.com/jamsinclair/jSquash) (WebP encoder)
 
 ---
 

@@ -37,10 +37,4 @@ const Input: React.FC<Props> = (props) => {
   );
 };
 
-Input.defaultProps = {
-  className: "",
-  label: "Button",
-  disabled: false,
-};
-
 export default Input;

@@ -1,6 +1,11 @@
 declare module "*.scss" {
   const content: { [className: string]: string };
-  export = content;
+  export default content;
+}
+
+declare module "*.wasm?url" {
+  const dataUrl: string;
+  export default dataUrl;
 }
 
 declare module "*.png";

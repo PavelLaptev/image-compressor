@@ -60,7 +60,7 @@ const Input: React.FC<InputBaseProps> = props => {
 
     return (
         <div
-            className={`${styles.wrap} ${props.className}`}
+            className={`${styles.wrap} ${props.className || ""}`}
             style={{
                 minWidth: props.minWidth,
             }}
@@ -69,11 +69,6 @@ const Input: React.FC<InputBaseProps> = props => {
             {addInputComponent()}
         </div>
     );
-};
-
-Input.defaultProps = {
-    className: "",
-    minWidth: "unset",
 };
 
 export default Input;
