@@ -104,27 +104,42 @@ figma.ui.onmessage = async (msg) => {
 
     // console.log(validItems);
 
-    const exportedData = await Promise.all(
+    const results = await Promise.all(
       validItems.map(async (item) => {
-        const data = await item.exportAsync({
-          format: "PNG",
-          constraint: {
-            type: "SCALE",
-            value: Number(msg.scaleRatio),
-          },
-        });
+        try {
+          const data = await item.exportAsync({
+            format: "PNG",
+            constraint: {
+              type: "SCALE",
+              value: Number(msg.scaleRatio),
+            },
+          });
 
-        return {
-          name: item.name,
-          data: data,
-        };
+          return {
+            name: item.name,
+            data: data,
+          };
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
       })
     );
+    const exportedData = results.filter((result) => result !== null);
 
     figma.ui.postMessage({
       type: "exported-img-data",
       exportedData: exportedData,
+      // Layers that were deleted since they were queued, or can't be exported
+      failedCount: msg.ids.length - exportedData.length,
     });
+  }
+
+  if (msg.type === "export-failed") {
+    figma.notify(
+      `Couldn't export ${msg.count} ${msg.count === 1 ? "image" : "images"}`,
+      { error: true }
+    );
   }
 
   // CHANGE SIZE

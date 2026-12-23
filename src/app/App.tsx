@@ -202,8 +202,22 @@ const App = ({}) => {
           }) as Array<File>
         );
 
-        zipAndSave(compresssedFiles, formatType, scaleRatio, addScaleSuffix);
-        // console.log(compresssedFiles);
+        // resizeFile returns nothing for the images it couldn't compress
+        const savedFiles = compresssedFiles.filter(Boolean);
+        const failedCount =
+          message.failedCount + compresssedFiles.length - savedFiles.length;
+
+        if (savedFiles.length > 0) {
+          zipAndSave(savedFiles, formatType, scaleRatio, addScaleSuffix);
+        }
+
+        if (failedCount > 0) {
+          parent.postMessage(
+            { pluginMessage: { type: "export-failed", count: failedCount } },
+            "*"
+          );
+        }
+
         setIsDataLoading(false);
       }
 
@@ -218,7 +232,14 @@ const App = ({}) => {
         setAddScaleSuffix(settings.addScaleSuffix);
       }
     };
-  }, [formatType, scaleRatio, quality, maxFileSize, addScaleSuffix]);
+  }, [
+    formatType,
+    scaleRatio,
+    quality,
+    maxFileSize,
+    iterations,
+    addScaleSuffix,
+  ]);
 
   useEffectAfterMount(() => {
     // send plugin settings to the plugin
@@ -398,6 +419,7 @@ const App = ({}) => {
               <section className={styles.checkboxGroup}>
                 <Checkbox
                   label="Add a scale suffix to the filename"
+                  checked={addScaleSuffix}
                   onChange={(val) => setAddScaleSuffix(val)}
                 />
               </section>
