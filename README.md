@@ -46,3 +46,10 @@ Any question please leave in the Issues or send me directly at [pawellaptew@gmai
 #### 1.3.0
 
 - Added scales `0.5x`, `0.75x`, `1.5x`, `2.5x`
+
+#### 1.5.0
+
+- Added `AVIF` export
+- `WEBP` files no longer contain an ICC color profile, which could cause wrong colors on some older TVs
+- Zip files are now named `image-compressor-<date>.zip`
+- Updated all dependencies
